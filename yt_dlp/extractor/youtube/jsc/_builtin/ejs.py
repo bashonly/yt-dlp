@@ -76,7 +76,7 @@ class EJSBaseJCP(JsChallengeProvider):
     JS_RUNTIME_NAME: str
     _CACHE_SECTION = 'challenge-solver'
 
-    _REPOSITORY = 'yt-dlp/ejs'
+    _REPOSITORY = 'bashonly/ejs'
     _SUPPORTED_TYPES = [JsChallengeType.N, JsChallengeType.SIG]
     _SCRIPT_VERSION = vendor.VERSION
     # TODO: Integration tests for each kind of scripts source

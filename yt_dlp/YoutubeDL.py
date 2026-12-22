@@ -711,6 +711,7 @@ class YoutubeDL:
             for name, stream in self._out_files.items_ if name != 'console'
         })
 
+        self.to_screen(f'GLIBC: {os.confstr("CS_GNU_LIBC_VERSION").partition(" ")[2]}')
         system_deprecation = _get_system_deprecation()
         if system_deprecation:
             self.deprecated_feature(system_deprecation.replace('\n', '\n                    '))

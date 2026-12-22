@@ -12,6 +12,7 @@ import json
 import locale
 import operator
 import os
+import platform
 import random
 import re
 import shutil
@@ -713,7 +714,7 @@ class YoutubeDL:
 
         variant = detect_variant()
         if variant and variant.startswith('linux'):
-            self.to_screen(f'GLIBC: {os.confstr("CS_GNU_LIBC_VERSION").partition(" ")[2]}')
+            self.to_screen(f'GLIBC: {platform.libc_ver()[1]}')
         system_deprecation = _get_system_deprecation()
         if system_deprecation:
             self.deprecated_feature(system_deprecation.replace('\n', '\n                    '))

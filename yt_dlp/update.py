@@ -165,17 +165,6 @@ def _get_binary_name():
 
 
 def _get_system_deprecation():
-    MIN_SUPPORTED, MIN_RECOMMENDED = (3, 11), (3, 11)
-
-    if sys.version_info > MIN_RECOMMENDED:
-        return None
-
-    major, minor = sys.version_info[:2]
-    PYTHON_MSG = f'Please update to Python {".".join(map(str, MIN_RECOMMENDED))} or above'
-
-    if sys.version_info < MIN_SUPPORTED:
-        return f'Python version {major}.{minor} is no longer supported! {PYTHON_MSG}'
-
     # Temporary until 2027.05.XX
     EXE_MSG_TMPL = (
         'The minimum required version of system glibc for the {} release binary will be raised to '
@@ -190,6 +179,17 @@ def _get_system_deprecation():
         sys_glibc = version_tuple(os.confstr('CS_GNU_LIBC_VERSION').partition(' ')[2])
         if sys_glibc < min_glibc:
             return EXE_MSG_TMPL.format(variant, '.'.join(map(str, min_glibc)), issue)
+
+    MIN_SUPPORTED, MIN_RECOMMENDED = (3, 11), (3, 11)
+
+    if sys.version_info > MIN_RECOMMENDED:
+        return None
+
+    major, minor = sys.version_info[:2]
+    PYTHON_MSG = f'Please update to Python {".".join(map(str, MIN_RECOMMENDED))} or above'
+
+    if sys.version_info < MIN_SUPPORTED:
+        return f'Python version {major}.{minor} is no longer supported! {PYTHON_MSG}'
 
     return f'Support for Python version {major}.{minor} has been deprecated. {PYTHON_MSG}'
 

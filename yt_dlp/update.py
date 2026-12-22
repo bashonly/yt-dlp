@@ -166,9 +166,6 @@ def _get_binary_name():
 
 def _get_system_deprecation():
     # Temporary until 2027.05.XX
-    EXE_MSG_TMPL = (
-        'The minimum required version of system glibc for the {} release binary will be raised to '
-        '{} starting May 2027. See  https://github.com/yt-dlp/yt-dlp/issues/{}  for details.{}')
     variant = detect_variant()
     if deprecation_info := {
         'linux_exe': ((2, 28), '18236'),
@@ -178,7 +175,10 @@ def _get_system_deprecation():
         min_glibc, issue = deprecation_info
         sys_glibc = version_tuple(os.confstr('CS_GNU_LIBC_VERSION').partition(' ')[2])
         if sys_glibc < min_glibc:
-            return EXE_MSG_TMPL.format(variant, '.'.join(map(str, min_glibc)), issue)
+            return (
+                f'The minimum required version of system glibc for the {variant} release binary '
+                f'will be raised to {".".join(map(str, min_glibc))} starting May 2027. '
+                f'See  https://github.com/yt-dlp/yt-dlp/issues/{issue}  for details')
 
     MIN_SUPPORTED, MIN_RECOMMENDED = (3, 11), (3, 11)
 

@@ -27,7 +27,7 @@ services:
       platforms:
         - "linux/amd64"
       args:
-        VERIFYIMAGE: ghcr.io/manylinux_2_28_x86_64-shared:latest
+        VERIFYIMAGE: ghcr.io/yt-dlp/manylinux_2_28_x86_64-shared:latest
     environment:
       EXE_NAME: ${EXE_NAME:?}
       UPDATE_TO:
